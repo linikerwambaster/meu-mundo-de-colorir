@@ -337,6 +337,52 @@ footer .aviso{display:block;margin-top:10px;font-size:.74rem;opacity:.8}
   .reveal{opacity:1;transform:none}
   #neve{display:none}
 }
+
+/* ====== NATAL 30/11: árvore com os enfeites do produto, pisca-pisca e enfeites espalhados ====== */
+.guirlanda{position:absolute;top:0;left:0;right:0;height:64px;z-index:4;pointer-events:none;overflow:hidden}
+.guirlanda svg{display:block}
+.lamp .halo{filter:blur(6px);animation:brilha 2.4s ease-in-out infinite;animation-delay:inherit}
+.lamp .bulbo{animation:acende 2.4s ease-in-out infinite;animation-delay:inherit}
+@keyframes brilha{0%,100%{opacity:.75}50%{opacity:.12}}
+@keyframes acende{0%,100%{opacity:1}50%{opacity:.5}}
+.h-leque{position:relative;padding-top:96px}
+.arvore{position:absolute;top:0;left:50%;width:300px;margin-left:-150px;aspect-ratio:400/520;z-index:0;pointer-events:none}
+.arv-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 16px 24px rgba(0,0,0,.45))}
+.arvore .enf{position:absolute;height:auto;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35));animation:aparece .7s cubic-bezier(.2,.8,.2,1.2) both}
+.arvore .enf:nth-of-type(2n){animation-delay:.15s}.arvore .enf:nth-of-type(3n){animation-delay:.3s}
+@keyframes aparece{from{opacity:0;transform:translateY(-14px) scale(.7)}to{opacity:1;transform:none}}
+.lz{animation:pisca2 1.9s ease-in-out infinite}
+@keyframes pisca2{0%,100%{opacity:1}50%{opacity:.25}}
+.estrela-halo{transform-origin:200px 52px;animation:pulsa 2.6s ease-in-out infinite}
+@keyframes pulsa{0%,100%{transform:scale(.85);opacity:.75}50%{transform:scale(1.15);opacity:1}}
+.leque{z-index:1}
+.pend{position:absolute;top:0;z-index:0;pointer-events:none;width:46px}
+.pend:before{content:"";display:block;width:2px;height:var(--f,18px);margin:0 auto;background:linear-gradient(#e6c26a,#8d6b22)}
+.pend img{display:block;width:100%;height:auto;margin-top:-3px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.22))}
+.sec > .wrap{position:relative;z-index:1}
+@media(min-width:940px){
+  .h-leque{padding-top:0}
+  .arvore{width:440px;margin-left:-220px;top:-92px}
+  .pend{width:76px}
+}
+@media(max-width:939px){.topbar img{height:70px}}
+@media (prefers-reduced-motion:reduce){.lamp .halo,.lamp .bulbo,.lz,.estrela-halo,.arvore .enf{animation:none}}
+
+/* NATAL 30/11 b: árvore como imagem principal, capas menores ao pé dela (presentes) */
+@media(max-width:939px){
+  .topbar img{height:62px}
+  .hero h1{font-size:2.1rem;margin-top:10px}
+  .h-leque{padding-top:162px}
+  .arvore{width:300px;margin-left:-150px}
+  .leque{height:188px}
+  .leque .carta{width:100px;margin-left:-50px;bottom:24px}
+}
+@media(min-width:940px){
+  .h-leque{padding-top:262px}
+  .arvore{width:480px;margin-left:-240px;top:-36px}
+  .leque{height:300px}
+  .leque .carta{width:142px;margin-left:-71px;bottom:40px}
+}
 </style>
 </head>
 <body>
@@ -349,13 +395,7 @@ footer .aviso{display:block;margin-top:10px;font-size:.74rem;opacity:.8}
 
 <!-- HERO -->
 <header class="hero">
-  <div class="luzes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="bolas" aria-hidden="true">
-    <div class="bola" style="left:3%"><div class="fio" style="height:58px"></div><div class="tampa"></div><div class="esfera" style="--t:40px;--c1:#ff5a6e;--c2:#a3132a"></div></div>
-    <div class="bola" style="left:15%"><div class="fio" style="height:112px"></div><div class="tampa"></div><div class="esfera" style="--t:26px;--c1:#ffe08a;--c2:#c98a00"></div></div>
-    <div class="bola" style="right:5%"><div class="fio" style="height:84px"></div><div class="tampa"></div><div class="esfera" style="--t:36px;--c1:#4fe39a;--c2:#127a45"></div></div>
-    <div class="bola" style="right:17%"><div class="fio" style="height:46px"></div><div class="tampa"></div><div class="esfera" style="--t:22px;--c1:#8fd3ff;--c2:#1f5fb8"></div></div>
-  </div>
+  <div class="guirlanda" aria-hidden="true"></div>
 
   <div class="wrap">
     <div class="topbar"><img src="img/logo.webp" alt="Meu Mundo de Colorir" width="240" height="207"></div>
@@ -370,6 +410,7 @@ footer .aviso{display:block;margin-top:10px;font-size:.74rem;opacity:.8}
       </div>
       <div class="chips"><span>📄 PDF pronto</span><span>🧒 3 a 7 anos</span><span>🖨️ Imprime quantas vezes quiser</span><a class="ver-mais" href="#colecao">Ver as 6 edições por dentro ↓</a></div>
       <div class="h-leque">
+        <div class="arvore" aria-hidden="true"><svg class="arv-svg" viewBox="0 0 400 520" aria-hidden="true"><defs><linearGradient id="verde" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2fbf6e"/><stop offset=".5" stop-color="#1a8f4c"/><stop offset="1" stop-color="#0c5c31"/></linearGradient><linearGradient id="luzLado" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffc83d"/><stop offset="1" stop-color="#d48d00"/></linearGradient><radialGradient id="halo"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset=".45" stop-color="#ffc83d" stop-opacity=".45"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient></defs><rect x="182" y="452" width="36" height="56" rx="5" fill="#7a4a2a"/><path d="M200 280 Q117.7 380.1 4 462 Q32.0 479 60.0 462 Q88.0 479 116.0 462 Q144.0 479 172.0 462 Q200.0 479 228.0 462 Q256.0 479 284.0 462 Q312.0 479 340.0 462 Q368.0 479 396.0 462 Q282.3 380.1 200 280Z" transform="translate(0 9)" fill="#08391f" opacity=".55"/><path d="M200 280 Q117.7 380.1 4 462 Q32.0 479 60.0 462 Q88.0 479 116.0 462 Q144.0 479 172.0 462 Q200.0 479 228.0 462 Q256.0 479 284.0 462 Q312.0 479 340.0 462 Q368.0 479 396.0 462 Q282.3 380.1 200 280Z" fill="url(#verde)"/><path d="M200 280 Q117.7 380.1 4 462 Q32.0 479 60.0 462 Q88.0 479 116.0 462 Q144.0 479 172.0 462 Q200.0 479 228.0 462 Q256.0 479 284.0 462 Q312.0 479 340.0 462 Q368.0 479 396.0 462 Q282.3 380.1 200 280Z" fill="url(#luzLado)"/><path d="M200 195 Q133.6 281.4 42 352 Q68.3 369 94.7 352 Q121.0 369 147.3 352 Q173.7 369 200.0 352 Q226.3 369 252.7 352 Q279.0 369 305.3 352 Q331.7 369 358.0 352 Q266.4 281.4 200 195Z" transform="translate(0 9)" fill="#08391f" opacity=".55"/><path d="M200 195 Q133.6 281.4 42 352 Q68.3 369 94.7 352 Q121.0 369 147.3 352 Q173.7 369 200.0 352 Q226.3 369 252.7 352 Q279.0 369 305.3 352 Q331.7 369 358.0 352 Q266.4 281.4 200 195Z" fill="url(#verde)"/><path d="M200 195 Q133.6 281.4 42 352 Q68.3 369 94.7 352 Q121.0 369 147.3 352 Q173.7 369 200.0 352 Q226.3 369 252.7 352 Q279.0 369 305.3 352 Q331.7 369 358.0 352 Q266.4 281.4 200 195Z" fill="url(#luzLado)"/><path d="M200 120 Q150.4 195.4 82 257 Q105.6 274 129.2 257 Q152.8 274 176.4 257 Q200.0 274 223.6 257 Q247.2 274 270.8 257 Q294.4 274 318.0 257 Q249.6 195.4 200 120Z" transform="translate(0 9)" fill="#08391f" opacity=".55"/><path d="M200 120 Q150.4 195.4 82 257 Q105.6 274 129.2 257 Q152.8 274 176.4 257 Q200.0 274 223.6 257 Q247.2 274 270.8 257 Q294.4 274 318.0 257 Q249.6 195.4 200 120Z" fill="url(#verde)"/><path d="M200 120 Q150.4 195.4 82 257 Q105.6 274 129.2 257 Q152.8 274 176.4 257 Q200.0 274 223.6 257 Q247.2 274 270.8 257 Q294.4 274 318.0 257 Q249.6 195.4 200 120Z" fill="url(#luzLado)"/><path d="M200 62 Q167.2 119.2 122 166 Q141.5 183 161.0 166 Q180.5 183 200.0 166 Q219.5 183 239.0 166 Q258.5 183 278.0 166 Q232.8 119.2 200 62Z" transform="translate(0 9)" fill="#08391f" opacity=".55"/><path d="M200 62 Q167.2 119.2 122 166 Q141.5 183 161.0 166 Q180.5 183 200.0 166 Q219.5 183 239.0 166 Q258.5 183 278.0 166 Q232.8 119.2 200 62Z" fill="url(#verde)"/><path d="M200 62 Q167.2 119.2 122 166 Q141.5 183 161.0 166 Q180.5 183 200.0 166 Q219.5 183 239.0 166 Q258.5 183 278.0 166 Q232.8 119.2 200 62Z" fill="url(#luzLado)"/><path d="M143.8 114.0 Q207.8 172.0 267.1 143.1" fill="none" stroke="#f4c542" stroke-width="3.2" stroke-linecap="round" stroke-dasharray=".1 8"/><path d="M115.0 188.5 Q211.8 263.0 301.5 226.9" fill="none" stroke="#f4c542" stroke-width="3.2" stroke-linecap="round" stroke-dasharray=".1 8"/><path d="M86.2 273.5 Q215.8 358.0 335.9 317.5" fill="none" stroke="#f4c542" stroke-width="3.2" stroke-linecap="round" stroke-dasharray=".1 8"/><path d="M58.9 371.0 Q219.6 468.0 368.6 422.0" fill="none" stroke="#f4c542" stroke-width="3.2" stroke-linecap="round" stroke-dasharray=".1 8"/><circle class="lz" cx="159.8" cy="134.1" r="4.2" fill="#ffd23f" style="animation-delay:0.0s"/><circle class="lz" cx="175.5" cy="144.6" r="4.2" fill="#ff4d6d" style="animation-delay:0.3s"/><circle class="lz" cx="191.2" cy="152.3" r="4.2" fill="#4fc3ff" style="animation-delay:0.6s"/><circle class="lz" cx="206.6" cy="157.3" r="4.2" fill="#ffffff" style="animation-delay:0.9s"/><circle class="lz" cx="222.0" cy="159.6" r="4.2" fill="#ff9f1c" style="animation-delay:1.2s"/><circle class="lz" cx="237.1" cy="159.1" r="4.2" fill="#ffd23f" style="animation-delay:1.5s"/><circle class="lz" cx="252.2" cy="156.0" r="4.2" fill="#ff4d6d" style="animation-delay:0.0s"/><circle class="lz" cx="139.1" cy="212.4" r="4.2" fill="#4fc3ff" style="animation-delay:0.3s"/><circle class="lz" cx="163.0" cy="225.8" r="4.2" fill="#ffffff" style="animation-delay:0.6s"/><circle class="lz" cx="186.6" cy="235.8" r="4.2" fill="#ff9f1c" style="animation-delay:0.9s"/><circle class="lz" cx="210.0" cy="242.3" r="4.2" fill="#ffd23f" style="animation-delay:1.2s"/><circle class="lz" cx="233.2" cy="245.4" r="4.2" fill="#ff4d6d" style="animation-delay:1.5s"/><circle class="lz" cx="256.2" cy="245.0" r="4.2" fill="#4fc3ff" style="animation-delay:0.0s"/><circle class="lz" cx="278.9" cy="241.2" r="4.2" fill="#ffffff" style="animation-delay:0.3s"/><circle class="lz" cx="118.5" cy="299.7" r="4.2" fill="#ff9f1c" style="animation-delay:0.6s"/><circle class="lz" cx="150.4" cy="314.9" r="4.2" fill="#ffd23f" style="animation-delay:0.9s"/><circle class="lz" cx="182.1" cy="326.3" r="4.2" fill="#ff4d6d" style="animation-delay:1.2s"/><circle class="lz" cx="213.4" cy="333.7" r="4.2" fill="#4fc3ff" style="animation-delay:1.5s"/><circle class="lz" cx="244.5" cy="337.3" r="4.2" fill="#ffffff" style="animation-delay:0.0s"/><circle class="lz" cx="275.2" cy="336.9" r="4.2" fill="#ff9f1c" style="animation-delay:0.3s"/><circle class="lz" cx="305.7" cy="332.6" r="4.2" fill="#ffd23f" style="animation-delay:0.6s"/><circle class="lz" cx="98.9" cy="400.0" r="4.2" fill="#ff4d6d" style="animation-delay:0.9s"/><circle class="lz" cx="138.5" cy="417.6" r="4.2" fill="#4fc3ff" style="animation-delay:1.2s"/><circle class="lz" cx="177.8" cy="430.6" r="4.2" fill="#ffffff" style="animation-delay:1.5s"/><circle class="lz" cx="216.7" cy="439.2" r="4.2" fill="#ff9f1c" style="animation-delay:0.0s"/><circle class="lz" cx="255.2" cy="443.4" r="4.2" fill="#ffd23f" style="animation-delay:0.3s"/><circle class="lz" cx="293.3" cy="443.0" r="4.2" fill="#ff4d6d" style="animation-delay:0.6s"/><circle class="lz" cx="331.1" cy="438.2" r="4.2" fill="#4fc3ff" style="animation-delay:0.9s"/><circle class="estrela-halo" cx="200" cy="52" r="46" fill="url(#halo)"/><polygon points="200.0,14.0 208.8,37.9 234.2,38.9 214.3,54.6 221.2,79.1 200.0,65.0 178.8,79.1 185.7,54.6 165.8,38.9 191.2,37.9" fill="url(#ouro)" stroke="#b07d12" stroke-width="2" stroke-linejoin="round"/></svg><img class="enf" src="img/enfeites/e02.webp" alt="" style="left:39%;top:17%;width:11%" loading="eager"><img class="enf" src="img/enfeites/e03.webp" alt="" style="left:54%;top:23%;width:12%" loading="eager"><img class="enf" src="img/enfeites/e05.webp" alt="" style="left:27%;top:33%;width:12.5%" loading="eager"><img class="enf" src="img/enfeites/e13.webp" alt="" style="left:63%;top:37%;width:12.5%" loading="eager"><img class="enf" src="img/enfeites/e17.webp" alt="" style="left:44%;top:44%;width:12%" loading="eager"><img class="enf" src="img/enfeites/e25.webp" alt="" style="left:17%;top:52%;width:13%" loading="eager"><img class="enf" src="img/enfeites/e16.webp" alt="" style="left:73%;top:52%;width:13%" loading="eager"><img class="enf" src="img/enfeites/e29.webp" alt="" style="left:33%;top:61%;width:13%" loading="eager"><img class="enf" src="img/enfeites/e30.webp" alt="" style="left:56%;top:63%;width:13%" loading="eager"><img class="enf" src="img/enfeites/e40.webp" alt="" style="left:9%;top:72%;width:13%" loading="eager"><img class="enf" src="img/enfeites/e18.webp" alt="" style="left:83%;top:71%;width:13%" loading="eager"></div>
         <div class="leque" id="leque">
           <div class="carta" data-nome="Primeiras Letras · A a Z"><img src="img/primeiras-letras.webp" alt="Edição Primeiras Letras" width="420" height="593"></div>
           <div class="carta" data-nome="Aventura · 30 desenhos"><img src="img/aventura.webp" alt="Edição Aventura" width="420" height="593"></div>
@@ -428,6 +469,8 @@ footer .aviso{display:block;margin-top:10px;font-size:.74rem;opacity:.8}
 
 <!-- POR DENTRO -->
 <section id="por-dentro" class="papel2 sec">
+  <div class="pend" aria-hidden="true" style="right:10px;--f:40px"><img src="img/enfeites/e21.webp" alt="" loading="lazy"></div>
+  <div class="pend" aria-hidden="true" style="left:8px;--f:22px"><img src="img/enfeites/e14.webp" alt="" loading="lazy"></div>
   <div class="wrap">
     <span class="tag reveal">Veja por dentro</span>
     <h2 class="sec-tit reveal">Traço grosso, desenho grande e fácil de pintar</h2>
@@ -449,6 +492,7 @@ footer .aviso{display:block;margin-top:10px;font-size:.74rem;opacity:.8}
 
 <!-- MECANISMO -->
 <section id="como-funciona" class="papel sec">
+  <div class="pend" aria-hidden="true" style="right:8px;--f:18px"><img src="img/enfeites/e09.webp" alt="" loading="lazy"></div>
   <div class="wrap">
     <span class="tag reveal">Nossa ideia pra essas férias</span>
     <h2 class="sec-tit reveal">O Varal das Férias</h2>
@@ -464,6 +508,8 @@ footer .aviso{display:block;margin-top:10px;font-size:.74rem;opacity:.8}
 
 <!-- AS 5 EDIÇÕES -->
 <section id="colecao" class="papel2 sec">
+  <div class="pend" aria-hidden="true" style="right:12px;--f:14px"><img src="img/enfeites/e33.webp" alt="" loading="lazy"></div>
+  <div class="pend" aria-hidden="true" style="left:8px;--f:30px"><img src="img/enfeites/e26.webp" alt="" loading="lazy"></div>
   <div class="wrap">
     <span class="tag reveal">6 edições, 205 atividades</span>
     <h2 class="sec-tit reveal">Folheia a coleção</h2>
@@ -508,6 +554,8 @@ footer .aviso{display:block;margin-top:10px;font-size:.74rem;opacity:.8}
 
 <!-- OFERTA -->
 <section id="oferta" class="papel2 sec">
+  <div class="pend" aria-hidden="true" style="right:8px;--f:36px"><img src="img/enfeites/e38.webp" alt="" loading="lazy"></div>
+  <div class="pend" aria-hidden="true" style="left:10px;--f:20px"><img src="img/enfeites/e31.webp" alt="" loading="lazy"></div>
   <div class="wrap oferta">
     <span class="tag reveal">Especial de Natal do Colorir</span>
     <h2 class="sec-tit reveal">A coleção completa, agora com a de Natal, pela metade do preço</h2>
@@ -535,6 +583,7 @@ footer .aviso{display:block;margin-top:10px;font-size:.74rem;opacity:.8}
 
 <!-- FAQ -->
 <section id="duvidas" class="papel sec faq">
+  <div class="pend" aria-hidden="true" style="right:10px;--f:24px"><img src="img/enfeites/e22.webp" alt="" loading="lazy"></div>
   <div class="wrap">
     <span class="tag reveal">Tirando suas dúvidas</span>
     <h2 class="sec-tit reveal">Perguntas frequentes</h2>
@@ -634,25 +683,6 @@ footer .aviso{display:block;margin-top:10px;font-size:.74rem;opacity:.8}
 
   if (calmo) return;
 
-  // Bolas de Natal que balançam
-  var hero = document.querySelector('.hero');
-  var bolas = [].slice.call(document.querySelectorAll('.bola')).map(function(el){ return {el:el, a:(Math.random() - .5) * .5, v:0}; });
-  var heroVisivel = true, ux = null, ut = 0;
-  function empurra(x, y, forca){
-    bolas.forEach(function(b){ var r = b.el.getBoundingClientRect(); var dx = x - (r.left + r.width / 2), dy = y - (r.bottom - 20);
-      if (Math.abs(dx) < 80 && Math.abs(dy) < 100) b.v += forca; });
-  }
-  hero.addEventListener('pointermove', function(e){ var t = performance.now(); if (ux !== null) empurra(e.clientX, e.clientY, Math.max(-.05, Math.min(.05, (e.clientX - ux) / Math.max(8, t - ut) * .05))); ux = e.clientX; ut = t; });
-  hero.addEventListener('pointerdown', function(e){ empurra(e.clientX, e.clientY, (Math.random() < .5 ? -1 : 1) * .07); });
-  var ultimoY = scrollY;
-  addEventListener('scroll', function(){ var d = scrollY - ultimoY; ultimoY = scrollY; if (heroVisivel) bolas.forEach(function(b){ b.v += Math.max(-.02, Math.min(.02, d * .0008)); }); }, {passive:true});
-  new IntersectionObserver(function(es){ heroVisivel = es[0].isIntersecting; if (heroVisivel) requestAnimationFrame(balanca); }).observe(hero);
-  function balanca(){
-    if (!heroVisivel) return;
-    bolas.forEach(function(b){ b.v += -b.a * .010 - b.v * .015; b.a += b.v; b.el.style.transform = 'rotate(' + (b.a * 57.3).toFixed(2) + 'deg)'; });
-    requestAnimationFrame(balanca);
-  }
-
   // Neve caindo
   var cv = document.getElementById('neve'), cx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1), fl = [];
   function tam(){ if (Math.abs(innerWidth - W) < 2 && Math.abs(innerHeight - H) < 120) return; W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
@@ -680,6 +710,29 @@ footer .aviso{display:block;margin-top:10px;font-size:.74rem;opacity:.8}
   for (var i = 0; i < fx.length; i++) fx[i].textContent = (i % 2 ? 'ESPECIAL DE NATAL' : longo);
   var sl = document.querySelectorAll('.dias-natal-selo');
   for (var j = 0; j < sl.length; j++) sl[j].textContent = curto;
+})();
+
+// Pisca-pisca no alto da página (30/11): fio ondulado com lâmpadas coloridas que acendem e apagam
+(function(){
+  var g = document.querySelector('.guirlanda'); if (!g) return;
+  var cores = ['#ffd23f', '#ff4d6d', '#3ddc84', '#4fc3ff', '#ff9f1c'];
+  function monta(){
+    var w = g.clientWidth || innerWidth, vao = w < 600 ? 120 : 170, n = Math.ceil(w / vao) + 1, fio = '', s = '', k = 0;
+    for (var i = 0; i < n; i++){
+      var x0 = i * vao - 20, x1 = x0 + vao, mx = x0 + vao / 2;
+      fio += 'M' + x0 + ' 4 Q' + mx + ' 44 ' + x1 + ' 4 ';
+      for (var j = 1; j <= 3; j++){
+        var t = j / 4, x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * mx + t * t * x1, y = (1 - t) * (1 - t) * 4 + 2 * (1 - t) * t * 44 + t * t * 4;
+        var c = cores[k % cores.length], ang = (j - 2) * -14;
+        s += '<g class="lamp" style="animation-delay:' + ((k * 0.37) % 2.4).toFixed(2) + 's" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + ang + ')">' +
+             '<circle class="halo" cx="0" cy="16" r="13" fill="' + c + '"/><rect x="-3.6" y="-1" width="7.2" height="7" rx="1.6" fill="#454545"/>' +
+             '<path class="bulbo" d="M-5.2 5.5 C-7.6 13 -4.4 21.5 0 23.5 C4.4 21.5 7.6 13 5.2 5.5 Z" fill="' + c + '"/><ellipse cx="-1.8" cy="11" rx="1.3" ry="3.4" fill="#fff" opacity=".6"/></g>';
+        k++;
+      }
+    }
+    g.innerHTML = '<svg width="' + w + '" height="64" viewBox="0 0 ' + w + ' 64"><path d="' + fio + '" fill="none" stroke="#1d1d1d" stroke-width="2.2" stroke-linecap="round"/>' + s + '</svg>';
+  }
+  monta(); var tm; addEventListener('resize', function(){ clearTimeout(tm); tm = setTimeout(monta, 150); });
 })();
 </script>
 </body>
