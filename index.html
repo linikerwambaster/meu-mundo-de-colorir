@@ -91,7 +91,7 @@ section,header,footer{position:relative;z-index:2}
   background:repeating-linear-gradient(0deg,transparent 0 44%,rgba(255,255,255,.22) 44% 50%,transparent 50% 100%)}
 
 .hero-grid{display:grid;align-items:center;position:relative;z-index:2;
-  grid-template-areas:"selo" "h1" "leque" "preco" "cta" "lead" "chips"}
+  grid-template-areas:"selo" "h1" "lead" "leque" "preco" "cta" "chips"}
 .h-selo{grid-area:selo}.hero-grid h1{grid-area:h1}.h-leque{grid-area:leque}.h-preco{grid-area:preco}
 .cta-wrap{grid-area:cta}.hero .lead{grid-area:lead}.chips{grid-area:chips}
 .selo{display:inline-flex;gap:8px;align-items:center;background:var(--verm);color:#fff;font-family:'Baloo 2';
@@ -260,6 +260,11 @@ section,header,footer{position:relative;z-index:2}
 .inclui{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:20px}
 .inclui span{background:#eef3ff;color:#2a4a8c;font-weight:800;font-size:.8rem;padding:6px 11px;border-radius:20px}
 .miudo{color:var(--cinza);font-weight:700;font-size:.8rem;margin-top:16px;line-height:1.4}
+.recebe{max-width:520px;margin:22px auto 0;background:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 10px 24px rgba(43,47,76,.08);text-align:left}
+.recebe h3{margin:0 0 12px;font-size:1.15rem;text-align:center}
+.recebe ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.recebe li{display:flex;gap:12px;align-items:center;font-weight:700;line-height:1.35}
+.recebe li b{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--verm);color:#fff;font-family:"Baloo 2";font-size:1.1rem}
 .garantia{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:520px;margin:22px auto 0;background:#eafff2;border:2px solid #bff0d3;border-radius:20px;padding:18px 20px;text-align:center}
 .garantia img{height:84px;width:auto}
 .garantia b{color:var(--verde-esc)}
@@ -377,6 +382,12 @@ footer .aviso{display:block;margin-top:10px;font-size:.74rem;opacity:.8}
   .leque{height:188px}
   .leque .carta{width:100px;margin-left:-50px;bottom:24px}
 }
+/* THIERRY 01/12: no celular, título objetivo, explicação e preço na primeira tela */
+@media(max-width:939px){
+  .hero .lead{font-size:.98rem;margin-top:10px}
+  .h-leque{padding-top:118px}
+  .arvore{width:236px;margin-left:-118px}
+}
 @media(min-width:940px){
   .h-leque{padding-top:262px}
   .arvore{width:480px;margin-left:-240px;top:-36px}
@@ -401,9 +412,9 @@ footer .aviso{display:block;margin-top:10px;font-size:.74rem;opacity:.8}
     <div class="topbar"><img src="img/logo.webp" alt="Meu Mundo de Colorir" width="240" height="207"></div>
     <div class="hero-grid">
       <div class="h-selo"><span class="selo">🎄 Especial de Natal<span class="dias-natal-selo"></span></span></div>
-      <h1>Férias de fim de ano com <b>menos tela</b> e mais lápis de cor</h1>
+      <h1><b>205 atividades</b> pra imprimir e colorir, com a nova Edição de Natal</h1>
       <div class="h-preco"><div class="etiqueta"><s>R$ 19,90</s><strong>R$ 9,90</strong><em>-50%</em></div></div>
-      <p class="lead">Mais de 200 atividades prontas pra imprimir: desenhos, letras, números, inglês e a nova Edição de Natal, com enfeites pra pintar, recortar e pendurar na árvore. <b>Imprimiu, entregou, ele já tem o que fazer.</b></p>
+      <p class="lead">6 edições em PDF pra crianças de 3 a 7 anos. Chega no seu e-mail e você imprime quantas vezes quiser. <b>Menos tela, mais lápis de cor.</b></p>
       <div class="cta-wrap">
         <a href="https://checkout.wiven.com.br/checkout/cmwy6ixj30aoy01oo63a4vs38?offer=T8BRUIR" class="btn pulse">Quero por R$ 9,90<small>pagamento único · chega no seu e-mail</small></a>
         <div class="mini-prova"><img src="img/selo7.webp" alt="" width="180" height="200"><span>7 dias</span> de garantia</div>
@@ -426,8 +437,52 @@ footer .aviso{display:block;margin-top:10px;font-size:.74rem;opacity:.8}
 </header>
 
 <main id="conteudo">
+<!-- POR DENTRO -->
+<section id="por-dentro" class="papel arredonda sec">
+  <div class="pend" aria-hidden="true" style="right:10px;--f:40px"><img src="img/enfeites/e21.webp" alt="" loading="lazy"></div>
+  <div class="pend" aria-hidden="true" style="left:8px;--f:22px"><img src="img/enfeites/e14.webp" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <span class="tag reveal">Veja por dentro</span>
+    <h2 class="sec-tit reveal">Traço grosso, desenho grande e fácil de pintar</h2>
+    <p class="sec-sub reveal">Essas são páginas de verdade da coleção.</p>
+    <div class="palco3d"><div class="prancheta" id="prancheta"><img loading="lazy" src="img/p-dino.webp" alt="Página de dinossauro para colorir" width="440" height="622"></div></div>
+    <div class="varal-x" id="varal">
+      <div class="cel"><a href="https://checkout.wiven.com.br/checkout/cmwy6ixj30aoy01oo63a4vs38?offer=T8BRUIR" class="folha" style="--r:1.6deg;--d:-.4s"><img loading="lazy" src="img/p-sereia.webp" alt="Sereia para colorir" width="440" height="622"></a></div>
+      <div class="cel"><a href="https://checkout.wiven.com.br/checkout/cmwy6ixj30aoy01oo63a4vs38?offer=T8BRUIR" class="folha" style="--r:1.2deg;--d:-1.6s"><img loading="lazy" src="img/p-letras.webp" alt="Letras para cobrir o pontilhado" width="440" height="623"></a></div>
+      <div class="cel"><a href="https://checkout.wiven.com.br/checkout/cmwy6ixj30aoy01oo63a4vs38?offer=T8BRUIR" class="folha" style="--r:1.8deg;--d:-2.4s"><img loading="lazy" src="img/p-contar.webp" alt="Atividade de contar e colorir" width="440" height="623"></a></div>
+      <div class="cel"><a href="https://checkout.wiven.com.br/checkout/cmwy6ixj30aoy01oo63a4vs38?offer=T8BRUIR" class="folha" style="--r:1.4deg;--d:-3.1s"><img loading="lazy" src="img/p-foguete.webp" alt="Foguete para colorir" width="440" height="622"></a></div>
+      <div class="cel"><a href="https://checkout.wiven.com.br/checkout/cmwy6ixj30aoy01oo63a4vs38?offer=T8BRUIR" class="folha" style="--r:1.7deg;--d:-.9s"><img loading="lazy" src="img/p-bilingue.webp" alt="Palavras em português e inglês" width="440" height="623"></a></div>
+      <div class="cel"><a href="https://checkout.wiven.com.br/checkout/cmwy6ixj30aoy01oo63a4vs38?offer=T8BRUIR" class="folha" style="--r:1.3deg;--d:-2s"><img loading="lazy" src="img/p-unicornio.webp" alt="Unicórnio para colorir" width="440" height="622"></a></div>
+      <div class="cel"><a href="https://checkout.wiven.com.br/checkout/cmwy6ixj30aoy01oo63a4vs38?offer=T8BRUIR" class="folha" style="--r:1.5deg;--d:-3.6s"><img loading="lazy" src="img/p-astronauta.webp" alt="Astronauta para colorir" width="440" height="622"></a></div>
+    </div>
+    <p class="arrasta">← arraste pro lado pra ver mais →</p>
+    <div class="cta-meio reveal"><a href="https://checkout.wiven.com.br/checkout/cmwy6ixj30aoy01oo63a4vs38?offer=T8BRUIR" class="btn pulse">Quero imprimir essas páginas</a></div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="papel2 sec">
+  <div class="wrap">
+    <span class="tag reveal">O que muda na sua casa</span>
+    <h2 class="sec-tit reveal">Da próxima vez que ele disser "tô sem nada pra fazer", você já tem resposta</h2>
+    <ul class="lista">
+      <li class="reveal d1">Uma atividade nova pronta toda vez que ele pedir</li>
+      <li class="reveal d2">Letras, números e palavras em inglês treinados brincando</li>
+      <li class="reveal d3">Gostou de um desenho? Imprime de novo</li>
+      <li class="reveal d1">Uma compra só serve pra todos os filhos da casa</li>
+      <li class="reveal d2">Enquanto ele pinta, você termina o que estava fazendo</li>
+    </ul>
+    <div class="contas" style="margin-top:30px">
+      <div class="conta reveal d1"><i>sai a</i><b>R$ 1,65</b><span>por edição, levando as 6</span></div>
+      <div class="conta reveal d2"><i>menos de</i><b>R$ 0,05</b><span>por atividade</span></div>
+      <div class="conta reveal d3"><i>você paga</i><b>1 vez</b><span>e imprime sempre que quiser</span></div>
+    </div>
+    <p class="ancora reveal">Livro de colorir de papelaria acaba na última página. <b>Aqui, acabou, imprime de novo.</b></p>
+  </div>
+</section>
+
 <!-- CENA -->
-<section class="papel arredonda sec">
+<section class="papel sec">
   <div class="wrap empatia">
     <span class="tag reveal">Você conhece essa cena?</span>
     <h2 class="fala reveal">"Mãe, tô sem nada pra fazer."</h2>
@@ -467,45 +522,6 @@ footer .aviso{display:block;margin-top:10px;font-size:.74rem;opacity:.8}
   </div>
 </section>
 
-<!-- POR DENTRO -->
-<section id="por-dentro" class="papel2 sec">
-  <div class="pend" aria-hidden="true" style="right:10px;--f:40px"><img src="img/enfeites/e21.webp" alt="" loading="lazy"></div>
-  <div class="pend" aria-hidden="true" style="left:8px;--f:22px"><img src="img/enfeites/e14.webp" alt="" loading="lazy"></div>
-  <div class="wrap">
-    <span class="tag reveal">Veja por dentro</span>
-    <h2 class="sec-tit reveal">Traço grosso, desenho grande e fácil de pintar</h2>
-    <p class="sec-sub reveal">Essas são páginas de verdade da coleção.</p>
-    <div class="palco3d"><div class="prancheta" id="prancheta"><img loading="lazy" src="img/p-dino.webp" alt="Página de dinossauro para colorir" width="440" height="622"></div></div>
-    <div class="varal-x" id="varal">
-      <div class="cel"><a href="https://checkout.wiven.com.br/checkout/cmwy6ixj30aoy01oo63a4vs38?offer=T8BRUIR" class="folha" style="--r:1.6deg;--d:-.4s"><img loading="lazy" src="img/p-sereia.webp" alt="Sereia para colorir" width="440" height="622"></a></div>
-      <div class="cel"><a href="https://checkout.wiven.com.br/checkout/cmwy6ixj30aoy01oo63a4vs38?offer=T8BRUIR" class="folha" style="--r:1.2deg;--d:-1.6s"><img loading="lazy" src="img/p-letras.webp" alt="Letras para cobrir o pontilhado" width="440" height="623"></a></div>
-      <div class="cel"><a href="https://checkout.wiven.com.br/checkout/cmwy6ixj30aoy01oo63a4vs38?offer=T8BRUIR" class="folha" style="--r:1.8deg;--d:-2.4s"><img loading="lazy" src="img/p-contar.webp" alt="Atividade de contar e colorir" width="440" height="623"></a></div>
-      <div class="cel"><a href="https://checkout.wiven.com.br/checkout/cmwy6ixj30aoy01oo63a4vs38?offer=T8BRUIR" class="folha" style="--r:1.4deg;--d:-3.1s"><img loading="lazy" src="img/p-foguete.webp" alt="Foguete para colorir" width="440" height="622"></a></div>
-      <div class="cel"><a href="https://checkout.wiven.com.br/checkout/cmwy6ixj30aoy01oo63a4vs38?offer=T8BRUIR" class="folha" style="--r:1.7deg;--d:-.9s"><img loading="lazy" src="img/p-bilingue.webp" alt="Palavras em português e inglês" width="440" height="623"></a></div>
-      <div class="cel"><a href="https://checkout.wiven.com.br/checkout/cmwy6ixj30aoy01oo63a4vs38?offer=T8BRUIR" class="folha" style="--r:1.3deg;--d:-2s"><img loading="lazy" src="img/p-unicornio.webp" alt="Unicórnio para colorir" width="440" height="622"></a></div>
-      <div class="cel"><a href="https://checkout.wiven.com.br/checkout/cmwy6ixj30aoy01oo63a4vs38?offer=T8BRUIR" class="folha" style="--r:1.5deg;--d:-3.6s"><img loading="lazy" src="img/p-astronauta.webp" alt="Astronauta para colorir" width="440" height="622"></a></div>
-    </div>
-    <p class="arrasta">← arraste pro lado pra ver mais →</p>
-    <div class="cta-meio reveal"><a href="https://checkout.wiven.com.br/checkout/cmwy6ixj30aoy01oo63a4vs38?offer=T8BRUIR" class="btn pulse">Quero imprimir essas páginas</a></div>
-  </div>
-</section>
-
-<!-- MECANISMO -->
-<section id="como-funciona" class="papel sec">
-  <div class="pend" aria-hidden="true" style="right:8px;--f:18px"><img src="img/enfeites/e09.webp" alt="" loading="lazy"></div>
-  <div class="wrap">
-    <span class="tag reveal">Nossa ideia pra essas férias</span>
-    <h2 class="sec-tit reveal">O Varal das Férias</h2>
-    <p class="sec-sub reveal">Uma atividade por dia. Terminou, vai pro varal.</p>
-    <div class="passos">
-      <div class="passo reveal d1"><div class="num">1</div><h3>Imprime a do dia</h3><p>Escolhe uma edição e imprime a atividade da manhã. Ou imprime várias e deixa numa pasta.</p></div>
-      <div class="passo reveal d2"><div class="num">2</div><h3>Ele faz do jeito dele</h3><p>Colorir, cobrir o pontilhado, contar e pintar. No tempo dele, na mesa da cozinha.</p></div>
-      <div class="passo reveal d3"><div class="num">3</div><h3>Pendura no varal</h3><p>Um barbante na parede e um pregador. Cada folha pronta entra na fila.</p></div>
-    </div>
-    <p class="fecho reveal">No fim das férias, quem conta o que ele fez é <b>a parede</b>, não o histórico do YouTube.</p>
-  </div>
-</section>
-
 <!-- AS 5 EDIÇÕES -->
 <section id="colecao" class="papel2 sec">
   <div class="pend" aria-hidden="true" style="right:12px;--f:14px"><img src="img/enfeites/e33.webp" alt="" loading="lazy"></div>
@@ -531,24 +547,19 @@ footer .aviso{display:block;margin-top:10px;font-size:.74rem;opacity:.8}
   </div>
 </section>
 
-<!-- BENEFÍCIOS -->
-<section class="papel sec">
+<!-- MECANISMO -->
+<section id="como-funciona" class="papel sec">
+  <div class="pend" aria-hidden="true" style="right:8px;--f:18px"><img src="img/enfeites/e09.webp" alt="" loading="lazy"></div>
   <div class="wrap">
-    <span class="tag reveal">O que muda na sua casa</span>
-    <h2 class="sec-tit reveal">Da próxima vez que ele disser "tô sem nada pra fazer", você já tem resposta</h2>
-    <ul class="lista">
-      <li class="reveal d1">Uma atividade nova pronta toda vez que ele pedir</li>
-      <li class="reveal d2">Letras, números e palavras em inglês treinados brincando</li>
-      <li class="reveal d3">Gostou de um desenho? Imprime de novo</li>
-      <li class="reveal d1">Uma compra só serve pra todos os filhos da casa</li>
-      <li class="reveal d2">Enquanto ele pinta, você termina o que estava fazendo</li>
-    </ul>
-    <div class="contas" style="margin-top:30px">
-      <div class="conta reveal d1"><i>sai a</i><b>R$ 1,65</b><span>por edição, levando as 6</span></div>
-      <div class="conta reveal d2"><i>menos de</i><b>R$ 0,05</b><span>por atividade</span></div>
-      <div class="conta reveal d3"><i>você paga</i><b>1 vez</b><span>e imprime sempre que quiser</span></div>
+    <span class="tag reveal">Nossa ideia pra essas férias</span>
+    <h2 class="sec-tit reveal">O Varal das Férias</h2>
+    <p class="sec-sub reveal">Uma atividade por dia. Terminou, vai pro varal.</p>
+    <div class="passos">
+      <div class="passo reveal d1"><div class="num">1</div><h3>Imprime a do dia</h3><p>Escolhe uma edição e imprime a atividade da manhã. Ou imprime várias e deixa numa pasta.</p></div>
+      <div class="passo reveal d2"><div class="num">2</div><h3>Ele faz do jeito dele</h3><p>Colorir, cobrir o pontilhado, contar e pintar. No tempo dele, na mesa da cozinha.</p></div>
+      <div class="passo reveal d3"><div class="num">3</div><h3>Pendura no varal</h3><p>Um barbante na parede e um pregador. Cada folha pronta entra na fila.</p></div>
     </div>
-    <p class="ancora reveal">Livro de colorir de papelaria acaba na última página. <b>Aqui, acabou, imprime de novo.</b></p>
+    <p class="fecho reveal">No fim das férias, quem conta o que ele fez é <b>a parede</b>, não o histórico do YouTube.</p>
   </div>
 </section>
 
@@ -573,6 +584,14 @@ footer .aviso{display:block;margin-top:10px;font-size:.74rem;opacity:.8}
       </div>
       <a href="https://checkout.wiven.com.br/checkout/cmwy6ixj30aoy01oo63a4vs38?offer=T8BRUIR" class="btn pulse">Quero por R$ 9,90</a>
       <p class="miudo">Produto digital: você recebe os PDFs no e-mail e imprime em casa ou numa gráfica, nada vai pelo correio.</p>
+    </div>
+    <div class="recebe reveal d2">
+      <h3>Como você recebe</h3>
+      <ol>
+        <li><b>1</b><span>Finaliza a compra no checkout seguro</span></li>
+        <li><b>2</b><span>O acesso chega no seu e-mail assim que o pagamento é aprovado</span></li>
+        <li><b>3</b><span>Baixa os PDFs e imprime em casa ou numa gráfica</span></li>
+      </ol>
     </div>
     <div id="garantia" class="garantia reveal d2">
       <img loading="lazy" src="img/selo7.webp" alt="Garantia de 7 dias de satisfação" width="180" height="200">
